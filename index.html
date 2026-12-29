@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MORASTUDIO — Creativity, Inspiration &amp; Comfort</title>
+  <meta name="description" content="Welcome to MORASTUDIO — a cosy little space where creativity, everyday inspiration, and comfort live together.">
+
+  <!-- Google Fonts: Barlow Condensed (tall bold hero title), Lora (cosy welcome note), Inter (clean menu & text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+  <!-- Cute tab icon (no extra file needed!) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fffbf9'/%3E%3Ctext x='32' y='46' font-size='44' text-anchor='middle' fill='%23b77f86'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+
+  <!-- Link to your stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================
+       TOP NAVIGATION BAR
+       ========================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#home" aria-label="MORASTUDIO Home">
+        <span class="brand-mark" aria-hidden="true">&#10035;</span>
+        <span class="brand-name">morastudio</span>
+      </a>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#home">Home</a>
+        <a class="nav-link" href="#gallery">Gallery</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================
+         SECTION 1: HOME (HERO)
+         ========================= -->
+    <section class="hero" id="home">
+      <div class="container">
+
+        <!--
+          MORASTUDIO PHOTO-WINDOW BANNER (3 simple SVG layers!)
+          To change the photo: just replace "images/hero-bg.jpg" with a new picture of the same name!
+          To make the background fade stronger or softer: change fill-opacity on the white veil rect below (0.35 = less faded, 0.65 = more faded).
+        -->
+        <div class="hero-banner" role="img" aria-label="MORASTUDIO title revealing a clear sunset cosmos flower field through bold tall letters over a light dreamy faded copy of the same photo">
+          <svg
+            class="hero-svg"
+            viewBox="0 0 1200 320"
+            preserveAspectRatio="xMidYMid slice"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <!-- Soft blur used only on the faded background photo -->
+              <filter id="dreamy-blur" x="-5%" y="-5%" width="110%" height="110%">
+                <feGaussianBlur stdDeviation="2.8" />
+              </filter>
+
+              <!--
+                Cutout shape for the tall, narrow, bold letters.
+                textLength locks all 10 letters inside the banner on EVERY browser & phone!
+                Because the crisp photo uses this exact clip-path, both photos line up perfectly!
+              -->
+              <clipPath id="morastudio-clip">
+                <text
+                  class="hero-word"
+                  x="600"
+                  y="314"
+                  text-anchor="middle"
+                  textLength="1156"
+                  lengthAdjust="spacingAndGlyphs"
+                >MORASTUDIO</text>
+              </clipPath>
+            </defs>
+
+            <!-- LAYER 1: Faded, dreamy background photo -->
+            <image
+              href="images/hero-bg.jpg"
+              x="0"
+              y="-90"
+              width="1200"
+              height="600"
+              preserveAspectRatio="xMidYMid slice"
+              filter="url(#dreamy-blur)"
+            />
+            <!-- Light dreamy frosted veil over the background photo -->
+            <rect
+              x="0"
+              y="0"
+              width="1200"
+              height="320"
+              fill="#fff9f7"
+              fill-opacity="0.54"
+            />
+
+            <!-- LAYER 2: Crisp, bright photo showing ONLY inside the letters -->
+            <image
+              href="images/hero-bg.jpg"
+              x="0"
+              y="-90"
+              width="1200"
+              height="600"
+              preserveAspectRatio="xMidYMid slice"
+              clip-path="url(#morastudio-clip)"
+            />
+
+            <!-- LAYER 3: Thin crisp white outline so every letter pops cleanly -->
+            <text
+              class="hero-word hero-word-outline"
+              x="600"
+              y="314"
+              text-anchor="middle"
+              textLength="1156"
+              lengthAdjust="spacingAndGlyphs"
+              aria-hidden="true"
+            >MORASTUDIO</text>
+          </svg>
+        </div>
+
+        <!-- Welcome note (Option B) -->
+        <div class="welcome">
+          <h1 class="sr-only">MORASTUDIO</h1>
+          <p class="welcome-note">
+            Welcome to a cosy little space where creativity, everyday inspiration, and comfort live together.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="#gallery">Explore gallery</a>
+            <a class="btn-link" href="#about">About me</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================
+         SECTION 2: GALLERY (STARTER PLACEHOLDER)
+         When you're ready, we'll fill this with your photos, sketches & builds!
+         ========================= -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <p class="eyebrow">Coming next · Section 02</p>
+        <h2 class="section-title">My gallery</h2>
+        <p class="section-lead">
+          Your creative scrapbook goes here! Add your own photos, drawings, crafts, and credited inspiration images into the folders inside <code>images/</code>.
+        </p>
+
+        <div class="placeholder-grid">
+          <article class="placeholder-card">
+            <span class="tag">My photographs</span>
+            <h3>Captured by me</h3>
+            <p>Drop your favourite photos inside <code>images/my-photos/</code>.</p>
+          </article>
+
+          <article class="placeholder-card">
+            <span class="tag">Sketchbook &amp; makes</span>
+            <h3>Drawn &amp; handmade</h3>
+            <p>Save doodles, prototypes, and crafts inside <code>images/sketchbook/</code>.</p>
+          </article>
+
+          <article class="placeholder-card">
+            <span class="tag">Inspiration shelf</span>
+            <h3>Ideas &amp; credits</h3>
+            <p>Keep credited inspiration images inside <code>images/inspiration/</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================
+         SECTION 3: ABOUT (PRIVACY-SAFE STARTER)
+         Remember: keep your school, address, location, and personal phone/email private!
+         ========================= -->
+    <section class="section section-alt" id="about">
+      <div class="container about-box">
+        <p class="eyebrow">Section 03</p>
+        <h2 class="section-title">About this little studio</h2>
+        <p class="about-text">
+          Hi! This is my creative corner of the internet for sketching, photography, DIY builds, cosy rooms, books, and little ideas I want to remember.
+        </p>
+        <p class="privacy-tip">
+          Reminder before publishing: keep personal details like your school name, home address, location tags, and phone number off public pages.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&#10035; morastudio</span>
+      <span>Made with curiosity · www.itzmenorah.com</span>
+    </div>
+  </footer>
+
+</body>
+</html>
